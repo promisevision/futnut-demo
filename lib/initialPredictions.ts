@@ -1,0 +1,73 @@
+import type { Prediction } from "./mockData";
+
+// Initial predictions for demo purposes (past bets)
+export const initialPredictions: Prediction[] = [
+  {
+    id: "demo-1",
+    fixtureId: "past-1",
+    homeTeam: "Manchester City",
+    awayTeam: "Tottenham",
+    league: "Premier League",
+    selection: "Manchester City Win",
+    predictionType: "match_result",
+    stake: 10,
+    odds: 1.85,
+    isNAV: true,
+    isBanker: false,
+    txHash: "DEMO7XYZ...ABC123",
+    status: "won",
+    createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), // 7 days ago
+    potentialReturn: 18.5,
+  },
+  {
+    id: "demo-2",
+    fixtureId: "past-2",
+    homeTeam: "Barcelona",
+    awayTeam: "Real Madrid",
+    league: "La Liga",
+    selection: "Draw",
+    predictionType: "match_result",
+    stake: 15,
+    odds: 3.2,
+    isNAV: false,
+    isBanker: true,
+    txHash: "DEMOPQR...XYZ789",
+    status: "lost",
+    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), // 5 days ago
+    potentialReturn: 48,
+  },
+  {
+    id: "demo-3",
+    fixtureId: "past-3",
+    homeTeam: "Bayern Munich",
+    awayTeam: "Dortmund",
+    league: "Bundesliga",
+    selection: "Both Teams Score",
+    predictionType: "both_to_score",
+    stake: 20,
+    odds: 1.72,
+    isNAV: false,
+    isBanker: false,
+    txHash: "DEMOLMN...DEF456",
+    status: "won",
+    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
+    potentialReturn: 34.4,
+  },
+  {
+    id: "demo-4",
+    fixtureId: "past-4",
+    homeTeam: "PSG",
+    awayTeam: "Monaco",
+    league: "Ligue 1",
+    selection: "PSG Win",
+    predictionType: "match_result",
+    stake: 25,
+    odds: 1.45,
+    isNAV: true,
+    isBanker: true,
+    txHash: "DEMOSTU...GHI012",
+    status: "won",
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
+    potentialReturn: 36.25,
+  },
+];

@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-futnut-gray;
+  }
+
+  body {
+    @apply bg-futnut-dark text-white antialiased;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-gold text-futnut-dark font-bold rounded-xl
+           hover:shadow-gold transition-all duration-300
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-futnut-gray text-white font-semibold rounded-xl
+           hover:bg-futnut-gray-light transition-all duration-300
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply bg-gradient-dark rounded-2xl p-6 shadow-lg border border-futnut-gray;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 bg-futnut-dark-light border border-futnut-gray
+           rounded-xl text-white placeholder:text-gray-500
+           focus:outline-none focus:ring-2 focus:ring-futnut-gold focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .badge {
+    @apply px-3 py-1 text-xs font-bold rounded-full;
+  }
+
+  .badge-gold {
+    @apply badge bg-gradient-gold text-futnut-dark;
+  }
+
+  .badge-green {
+    @apply badge bg-futnut-green text-futnut-dark;
+  }
+
+  .badge-red {
+    @apply badge bg-futnut-red text-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-gold bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+
+  .glow-gold {
+    @apply shadow-gold;
+  }
+
+  .glow-gold-lg {
+    @apply shadow-gold-lg;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-futnut-dark-light;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-futnut-gray rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-futnut-gray-light;
+}
+
+/* Loading animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    to right,
+    rgba(255, 215, 0, 0) 0%,
+    rgba(255, 215, 0, 0.1) 50%,
+    rgba(255, 215, 0, 0) 100%
+  );
+  background-size: 1000px 100%;
+}
