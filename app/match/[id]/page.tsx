@@ -339,6 +339,8 @@ export default function MatchDetailPage() {
               away: fixture.odds.matchResult.away,
               bothYes: fixture.odds.bothTeamsScore.yes,
               bothNo: fixture.odds.bothTeamsScore.no,
+              over25: fixture.odds.overUnder.over25,
+              under25: fixture.odds.overUnder.under25,
             },
           }}
           predictionType={selectedPrediction.type}

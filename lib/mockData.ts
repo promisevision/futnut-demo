@@ -12,6 +12,8 @@ export interface Fixture {
     away: number;
     bothYes: number;
     bothNo: number;
+    over25?: number;
+    under25?: number;
   };
 }
 
@@ -170,15 +172,18 @@ export const getFixtureById = (id: string): Fixture | undefined => {
 export const getOddsBySelection = (
   fixture: Fixture,
   selection: string,
-  predictionType: "match_result" | "both_to_score"
+  predictionType: "match_result" | "both_to_score" | "over_under"
 ): number => {
   if (predictionType === "match_result") {
     if (selection === "1") return fixture.odds.home;
     if (selection === "X") return fixture.odds.draw;
     if (selection === "2") return fixture.odds.away;
-  } else {
+  } else if (predictionType === "both_to_score") {
     if (selection === "yes") return fixture.odds.bothYes;
     if (selection === "no") return fixture.odds.bothNo;
+  } else if (predictionType === "over_under") {
+    if (selection === "over25") return fixture.odds.over25 || 0;
+    if (selection === "under25") return fixture.odds.under25 || 0;
   }
   return 0;
 };

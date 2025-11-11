@@ -10,7 +10,7 @@ import { useStore } from "@/lib/store";
 
 interface Props {
   fixture: Fixture;
-  predictionType: "match_result" | "both_to_score";
+  predictionType: "match_result" | "both_to_score" | "over_under";
   selection: string;
   onClose: () => void;
 }
@@ -39,8 +39,10 @@ export default function PredictionModal({
       if (selection === "1") return `${fixture.homeTeam} Win`;
       if (selection === "X") return "Draw";
       if (selection === "2") return `${fixture.awayTeam} Win`;
-    } else {
+    } else if (predictionType === "both_to_score") {
       return selection === "yes" ? "Both Teams Score" : "Both Teams Don't Score";
+    } else if (predictionType === "over_under") {
+      return selection === "over25" ? "Over 2.5 Goals" : "Under 2.5 Goals";
     }
     return selection;
   };

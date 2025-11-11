@@ -209,7 +209,7 @@ export default function BettingGuide() {
                   onClick={() => setIsOpen(false)}
                   className="btn-primary w-full"
                 >
-                  Got it! Let's start betting
+                  Got it! Let&apos;s start betting
                 </button>
               </div>
             </motion.div>
